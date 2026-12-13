@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8fb">
+    <title>Task board · CareerCanvas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="board.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand">CareerCanvas</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="board-heading">
+        <div>
+          <h1>Task board</h1>
+          <p class="subtitle">Job application tracker</p>
+        </div>
+        <div class="completion">
+          <label id="completion-label" for="completion-progress">0 of 2 completed</label>
+          <progress id="completion-progress" value="0" max="2"></progress>
+        </div>
+      </div>
+
+      <div class="board" role="group" aria-label="Tasks by status">
+        <section class="lane" data-status="todo" aria-labelledby="todo-title">
+          <header class="lane-header">
+            <span class="status-dot" aria-hidden="true"></span>
+            <h2 id="todo-title">To do</h2>
+            <span class="count" aria-label="2 tasks">2</span>
+          </header>
+          <ul class="task-list" role="list">
+            <li class="task-card" data-task="get-applications" draggable="true">
+              <span class="tag tag-server">Server</span>
+              <h3>Get applications from server</h3>
+              <div class="task-actions">
+                <label class="move-control">
+                  <span class="visually-hidden">Move task: Get applications from server</span>
+                  <select>
+                    <option value="" disabled selected>Move</option>
+                    <option value="todo" disabled>To do</option>
+                    <option value="doing">In progress</option>
+                    <option value="done">Done</option>
+                  </select>
+                </label>
+              </div>
+            </li>
+            <li class="task-card" data-task="new-application-page" draggable="true">
+              <span class="tag tag-ui">UI</span>
+              <h3>Create UI for new application page</h3>
+              <div class="task-actions">
+                <label class="move-control">
+                  <span class="visually-hidden">Move task: Create UI for new application page</span>
+                  <select>
+                    <option value="" disabled selected>Move</option>
+                    <option value="todo" disabled>To do</option>
+                    <option value="doing">In progress</option>
+                    <option value="done">Done</option>
+                  </select>
+                </label>
+              </div>
+            </li>
+          </ul>
+          <p class="empty-state">No tasks to do</p>
+        </section>
+
+        <section class="lane" data-status="doing" aria-labelledby="doing-title">
+          <header class="lane-header">
+            <span class="status-dot" aria-hidden="true"></span>
+            <h2 id="doing-title">In progress</h2>
+            <span class="count" aria-label="0 tasks">0</span>
+          </header>
+          <ul class="task-list" role="list"></ul>
+          <p class="empty-state">No tasks in progress</p>
+        </section>
+
+        <section class="lane" data-status="done" aria-labelledby="done-title">
+          <header class="lane-header">
+            <span class="status-dot" aria-hidden="true"></span>
+            <h2 id="done-title">Done</h2>
+            <span class="count" aria-label="0 tasks">0</span>
+          </header>
+          <ul class="task-list" role="list"></ul>
+          <p class="empty-state">No completed tasks</p>
+        </section>
+      </div>
+
+      <footer class="board-footer">
+        <p>Drag a card or use <strong>Move</strong> to change its status.</p>
+        <p id="storage-message" hidden>Changes are saved for this session only.</p>
+      </footer>
+      <p id="announcement" class="visually-hidden" role="status"></p>
+    </main>
+  </body>
+</html>
