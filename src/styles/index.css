@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-background: #f4fbf5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef5ef;
+  --color-foreground: #161d1a;
+  --color-muted-foreground: #434842;
+  --color-border: #c3c8c0;
+  --color-primary: #4b614c;
+  --color-primary-hover: #3b4f3c;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #d0e9cf;
+  --color-secondary-soft: #dbdefd;
+  --color-danger: #ba1a1a;
+  --color-danger-soft: #ffdad6;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-wide: 2rem;
+  --spacing-section: 1.5rem;
+  --spacing-target: 2.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  ::selection {
+    @apply bg-primary-soft text-foreground;
+  }
+}
