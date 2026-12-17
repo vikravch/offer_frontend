@@ -116,3 +116,97 @@ export function TrashIcon(props: IconProps) {
     </svg>
   )
 }
+
+export function ArrowLeftIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M19 12H5" />
+      <path d="m12 19-7-7 7-7" />
+    </svg>
+  )
+}
+
+export function BuildingIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M4 20h16" />
+      <path d="M6 20V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v15" />
+      <path d="M14 10h4a1 1 0 0 1 1 1v9" />
+      <path d="M9 8h1M9 12h1M9 16h1M16.5 14h.5M16.5 17h.5" />
+    </svg>
+  )
+}
+
+export function BadgeIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <rect x="3.5" y="6" width="17" height="13" rx="2" />
+      <path d="M9.5 6V4.5A1.5 1.5 0 0 1 11 3h2a1.5 1.5 0 0 1 1.5 1.5V6" />
+      <circle cx="9.5" cy="12" r="1.5" />
+      <path d="M7.2 16a2.8 2.8 0 0 1 4.6 0" />
+      <path d="M14 11.5h3.5M14 14.5h2.5" />
+    </svg>
+  )
+}
+
+export function MapPinIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M12 20.5s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0c0 4.9 6.5 10.5 6.5 10.5Z" />
+      <circle cx="12" cy="10" r="2.25" />
+    </svg>
+  )
+}
+
+export function CalendarIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <path d="M8 3.5V6.5M16 3.5V6.5M3.5 9.5h17" />
+    </svg>
+  )
+}
+
+export function LinkIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M10 13a4.5 4.5 0 0 0 6.4.4l2.1-2.1a4.5 4.5 0 0 0-6.4-6.4L10.8 6.2" />
+      <path d="M14 11a4.5 4.5 0 0 0-6.4-.4l-2.1 2.1a4.5 4.5 0 0 0 6.4 6.4l1.3-1.3" />
+    </svg>
+  )
+}
+
+export function FlagIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M5.5 20V4.5" />
+      <path d="M5.5 5h10.5l-1.8 3.75L16 12.5H5.5" />
+    </svg>
+  )
+}
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  )
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  )
+}
+
+export function AlertCircleIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4.5" />
+      <circle cx="12" cy="16" r="0.75" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}

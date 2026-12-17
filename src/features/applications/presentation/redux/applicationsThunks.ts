@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
+import { ApiError, type ApiErrorDetail } from '../../../../api'
 import type { ApplicationsUseCases } from '../../domain'
 import type {
   ApplicationFilters,
@@ -9,6 +10,11 @@ import type {
 
 export interface ApplicationsThunkExtra {
   applicationsUseCases: ApplicationsUseCases
+}
+
+export interface ApplicationMutationError {
+  message: string
+  details?: ApiErrorDetail[]
 }
 
 export const fetchApplications = createAsyncThunk<
@@ -30,10 +36,24 @@ export const fetchApplicationById = createAsyncThunk<
 export const createApplication = createAsyncThunk<
   JobApplication,
   CreateApplicationInput,
-  { extra: ApplicationsThunkExtra }
->('applications/create', async (input, { extra }) =>
-  extra.applicationsUseCases.createApplication(input),
-)
+  { extra: ApplicationsThunkExtra; rejectValue: ApplicationMutationError }
+>('applications/create', async (input, { extra, rejectWithValue }) => {
+  try {
+    return await extra.applicationsUseCases.createApplication(input)
+  } catch (error) {
+    if (error instanceof ApiError) {
+      return rejectWithValue({
+        message: error.message,
+        ...(error.details.length > 0 ? { details: error.details } : {}),
+      })
+    }
+    const message =
+      error instanceof Error && error.message.trim()
+        ? error.message
+        : 'Failed to create application.'
+    return rejectWithValue({ message })
+  }
+})
 
 export const updateApplication = createAsyncThunk<
   JobApplication,

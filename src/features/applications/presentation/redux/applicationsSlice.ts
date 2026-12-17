@@ -111,11 +111,13 @@ export const applicationsSlice = createSlice({
       .addCase(createApplication.fulfilled, (state, action) => {
         upsertItem(state.items, action.payload)
         state.selectedApplicationId = action.payload.id
-        state.status = 'succeeded'
         state.error = null
       })
       .addCase(createApplication.rejected, (state, action) => {
-        state.error = action.error.message ?? 'Failed to create application.'
+        state.error =
+          action.payload?.message ??
+          action.error.message ??
+          'Failed to create application.'
       })
       .addCase(updateApplication.fulfilled, (state, action) => {
         upsertItem(state.items, action.payload)

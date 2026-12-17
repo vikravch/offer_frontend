@@ -7,7 +7,7 @@ test('opens the new application route from the dashboard', async ({ page }) => {
 
   await page.getByRole('link', { name: 'Add Job' }).click()
   await expect(page).toHaveURL(/\/applications\/new$/)
-  await expect(page.getByRole('heading', { name: 'New application' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Add New Application' })).toBeVisible()
   await expect(page.getByRole('main')).toBeFocused()
 })
 

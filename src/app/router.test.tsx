@@ -30,7 +30,7 @@ afterEach(() => vi.restoreAllMocks())
 describe('application routes', () => {
   it.each([
     ['/', 'Application Overview'],
-    ['/applications/new', 'New application'],
+    ['/applications/new', 'Add New Application'],
     ['/applications/app_123', 'Application details'],
     ['/applications/app_123/edit', 'Edit application'],
     ['/applications/app_123/interviews', 'Interviews'],
