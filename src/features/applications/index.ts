@@ -1,3 +1,4 @@
+export * from './data'
 export * from './domain'
-export * from './model'
+export * from './domain/model'
 export * from './presentation'

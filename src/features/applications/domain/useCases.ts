@@ -3,7 +3,7 @@ import type {
   CreateApplicationInput,
   JobApplication,
   UpdateApplicationInput,
-} from '../model'
+} from './model'
 import type { ApplicationsRepository } from './applicationsRepository'
 
 export interface ApplicationsUseCases {

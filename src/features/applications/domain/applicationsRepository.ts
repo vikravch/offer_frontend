@@ -3,7 +3,7 @@ import type {
   CreateApplicationInput,
   JobApplication,
   UpdateApplicationInput,
-} from '../model'
+} from './model'
 
 export interface ApplicationsRepository {
   list(filters?: Partial<ApplicationFilters>): Promise<JobApplication[]>

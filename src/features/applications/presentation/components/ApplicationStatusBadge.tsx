@@ -1,4 +1,4 @@
-import type { ApplicationStatus } from '../../model'
+import type { ApplicationStatus } from '../../domain/model'
 
 interface ApplicationStatusBadgeProps {
   status: ApplicationStatus

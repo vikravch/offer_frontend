@@ -1,28 +1,64 @@
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { PageIntro } from '../../../../components/templates/PageIntro'
 import { ApplicationStatusBadge } from '../components'
 import {
+  fetchApplicationById,
   selectApplicationById,
+  useApplicationsDispatch,
   useApplicationsSelector,
 } from '../redux'
 
 export function ApplicationDetailsPage() {
   const { applicationId } = useParams()
+  const dispatch = useApplicationsDispatch()
   const application = useApplicationsSelector((state) =>
     selectApplicationById(state, applicationId),
   )
 
+  useEffect(() => {
+    if (applicationId && !application) {
+      void dispatch(fetchApplicationById(applicationId))
+    }
+  }, [application, applicationId, dispatch])
+
   return (
     <PageIntro
       title="Application details"
-      description="Application details and the interview timeline are pending setup."
+      description={
+        application
+          ? `${application.roleTitle} at ${application.companyName}`
+          : 'Application details and the interview timeline are pending setup.'
+      }
     >
       {application ? (
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <span className="font-semibold text-foreground">
-            {application.roleTitle} at {application.companyName}
-          </span>
-          <ApplicationStatusBadge status={application.status} />
+        <div className="mt-4 space-y-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <ApplicationStatusBadge status={application.status} />
+            {application.location ? (
+              <span className="text-sm text-muted-foreground">
+                {application.location}
+              </span>
+            ) : null}
+            {application.workMode ? (
+              <span className="text-sm capitalize text-muted-foreground">
+                {application.workMode}
+              </span>
+            ) : null}
+            {application.salaryRange ? (
+              <span className="text-sm text-muted-foreground">
+                {application.salaryRange}
+              </span>
+            ) : null}
+          </div>
+
+          {application.description ? (
+            <p className="text-sm text-foreground">{application.description}</p>
+          ) : null}
+
+          {application.notes ? (
+            <p className="text-sm text-muted-foreground">{application.notes}</p>
+          ) : null}
         </div>
       ) : null}
 

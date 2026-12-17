@@ -3,7 +3,7 @@ import type {
   ApplicationMetrics,
   ApplicationStatus,
   JobApplication,
-} from '../model'
+} from './model'
 
 const CLOSED_STATUSES: ReadonlySet<ApplicationStatus> = new Set([
   'rejected',

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { JobApplication } from '../../model'
+import type { JobApplication } from '../../domain/model'
 import { ApplicationStatusBadge } from './ApplicationStatusBadge'
 
 interface ApplicationListProps {

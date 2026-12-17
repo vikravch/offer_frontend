@@ -15,6 +15,14 @@ export {
   type ApplicationsState,
 } from './applicationsSlice'
 export {
+  createApplication,
+  deleteApplication,
+  fetchApplicationById,
+  fetchApplications,
+  updateApplication,
+  type ApplicationsThunkExtra,
+} from './applicationsThunks'
+export {
   selectAllApplications,
   selectApplicationById,
   selectApplicationFilters,
@@ -27,4 +35,8 @@ export {
   selectSelectedApplicationId,
   type ApplicationsRootState,
 } from './applicationsSelectors'
-export { useApplicationsDispatch, useApplicationsSelector } from './hooks'
+export {
+  useApplicationsDispatch,
+  useApplicationsSelector,
+  type ApplicationsDispatch,
+} from './hooks'

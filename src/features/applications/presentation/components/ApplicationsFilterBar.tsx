@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { APPLICATION_STATUSES, type ApplicationStatus } from '../../model'
+import { APPLICATION_STATUSES, type ApplicationStatus } from '../../domain/model'
 import {
   resetFilters,
   selectApplicationFilters,

@@ -4,14 +4,19 @@ import {
   computeApplicationMetrics,
   filterApplications,
 } from '../../domain'
-import type { JobApplication } from '../../model'
+import type { JobApplication } from '../../domain/model'
 import {
+  createApplication,
+  deleteApplication,
+  fetchApplications,
   resetFilters,
+  selectAllApplications,
   selectApplicationMetrics,
   selectFilteredApplications,
   setApplications,
   setSearchQuery,
   setStatusFilter,
+  updateApplication,
 } from './index'
 
 const sampleApplications: JobApplication[] = [
@@ -88,5 +93,39 @@ describe('applications redux and domain selectors', () => {
 
     store.dispatch(resetFilters())
     expect(selectFilteredApplications(store.getState())).toHaveLength(3)
+  })
+
+  it('loads and mutates applications through Redux thunks backed by the mock data layer', async () => {
+    const store = createAppStore()
+
+    await store.dispatch(fetchApplications(undefined))
+    expect(selectAllApplications(store.getState())).toHaveLength(6)
+
+    const createdAction = await store.dispatch(
+      createApplication({
+        companyName: 'Solstice AI',
+        roleTitle: 'UI Engineer',
+        status: 'saved',
+      }),
+    )
+    expect(createApplication.fulfilled.match(createdAction)).toBe(true)
+    if (!createApplication.fulfilled.match(createdAction)) return
+
+    const createdId = createdAction.payload.id
+    expect(selectAllApplications(store.getState())).toHaveLength(7)
+
+    await store.dispatch(
+      updateApplication({
+        applicationId: createdId,
+        input: { status: 'interview' },
+      }),
+    )
+    expect(
+      selectAllApplications(store.getState()).find((item) => item.id === createdId)
+        ?.status,
+    ).toBe('interview')
+
+    await store.dispatch(deleteApplication(createdId))
+    expect(selectAllApplications(store.getState())).toHaveLength(6)
   })
 })

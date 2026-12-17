@@ -3,7 +3,14 @@ import type {
   ApplicationFilters,
   ApplicationStatus,
   JobApplication,
-} from '../../model'
+} from '../../domain/model'
+import {
+  createApplication,
+  deleteApplication,
+  fetchApplicationById,
+  fetchApplications,
+  updateApplication,
+} from './applicationsThunks'
 
 export type ApplicationsRequestStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
 
@@ -26,6 +33,15 @@ export const initialApplicationsState: ApplicationsState = {
   error: null,
 }
 
+function upsertItem(items: JobApplication[], application: JobApplication) {
+  const index = items.findIndex((item) => item.id === application.id)
+  if (index === -1) {
+    items.unshift(application)
+  } else {
+    items[index] = application
+  }
+}
+
 export const applicationsSlice = createSlice({
   name: 'applications',
   initialState: initialApplicationsState,
@@ -36,12 +52,7 @@ export const applicationsSlice = createSlice({
       state.error = null
     },
     upsertApplication(state, action: PayloadAction<JobApplication>) {
-      const index = state.items.findIndex((item) => item.id === action.payload.id)
-      if (index === -1) {
-        state.items.unshift(action.payload)
-      } else {
-        state.items[index] = action.payload
-      }
+      upsertItem(state.items, action.payload)
     },
     removeApplication(state, action: PayloadAction<string>) {
       state.items = state.items.filter((item) => item.id !== action.payload)
@@ -73,6 +84,56 @@ export const applicationsSlice = createSlice({
         state.status = 'failed'
       }
     },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchApplications.pending, (state) => {
+        state.status = 'loading'
+        state.error = null
+      })
+      .addCase(fetchApplications.fulfilled, (state, action) => {
+        state.items = action.payload
+        state.status = 'succeeded'
+        state.error = null
+      })
+      .addCase(fetchApplications.rejected, (state, action) => {
+        state.status = 'failed'
+        state.error = action.error.message ?? 'Failed to load applications.'
+      })
+      .addCase(fetchApplicationById.fulfilled, (state, action) => {
+        upsertItem(state.items, action.payload)
+        state.selectedApplicationId = action.payload.id
+        state.error = null
+      })
+      .addCase(fetchApplicationById.rejected, (state, action) => {
+        state.error = action.error.message ?? 'Failed to load application.'
+      })
+      .addCase(createApplication.fulfilled, (state, action) => {
+        upsertItem(state.items, action.payload)
+        state.selectedApplicationId = action.payload.id
+        state.status = 'succeeded'
+        state.error = null
+      })
+      .addCase(createApplication.rejected, (state, action) => {
+        state.error = action.error.message ?? 'Failed to create application.'
+      })
+      .addCase(updateApplication.fulfilled, (state, action) => {
+        upsertItem(state.items, action.payload)
+        state.error = null
+      })
+      .addCase(updateApplication.rejected, (state, action) => {
+        state.error = action.error.message ?? 'Failed to update application.'
+      })
+      .addCase(deleteApplication.fulfilled, (state, action) => {
+        state.items = state.items.filter((item) => item.id !== action.payload)
+        if (state.selectedApplicationId === action.payload) {
+          state.selectedApplicationId = null
+        }
+        state.error = null
+      })
+      .addCase(deleteApplication.rejected, (state, action) => {
+        state.error = action.error.message ?? 'Failed to delete application.'
+      })
   },
 })
 

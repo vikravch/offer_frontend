@@ -1,20 +1,34 @@
+import { useEffect } from 'react'
 import { PageIntro } from '../../../../components/templates/PageIntro'
 import { ApplicationList, ApplicationsFilterBar } from '../components'
 import {
+  fetchApplications,
   selectApplicationMetrics,
+  selectApplicationsError,
+  selectApplicationsStatus,
   selectFilteredApplications,
+  useApplicationsDispatch,
   useApplicationsSelector,
 } from '../redux'
 
 export function DashboardPage() {
+  const dispatch = useApplicationsDispatch()
   const filteredApplications = useApplicationsSelector(selectFilteredApplications)
   const metrics = useApplicationsSelector(selectApplicationMetrics)
+  const status = useApplicationsSelector(selectApplicationsStatus)
+  const error = useApplicationsSelector(selectApplicationsError)
+
+  useEffect(() => {
+    if (status === 'idle') {
+      void dispatch(fetchApplications(undefined))
+    }
+  }, [dispatch, status])
 
   return (
     <>
       <PageIntro
         title="Job applications"
-        description="The application dashboard is pending setup."
+        description="Track your job applications, statuses, and progress."
       >
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-control bg-surface-muted p-3">
@@ -45,7 +59,21 @@ export function DashboardPage() {
       </PageIntro>
 
       <ApplicationsFilterBar />
-      <ApplicationList applications={filteredApplications} />
+
+      {error ? (
+        <div
+          role="alert"
+          className="mt-section rounded-card border border-danger bg-danger-soft p-5 text-danger"
+        >
+          <p className="font-semibold">{error}</p>
+        </div>
+      ) : status === 'loading' && filteredApplications.length === 0 ? (
+        <div className="mt-section rounded-card border border-border bg-surface p-5 sm:p-6">
+          <p className="text-muted-foreground">Loading applications…</p>
+        </div>
+      ) : (
+        <ApplicationList applications={filteredApplications} />
+      )}
     </>
   )
 }

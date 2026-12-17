@@ -1,5 +1,10 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import { useDispatch, useSelector } from 'react-redux'
+import { createMockApplicationsRepository } from '../features/applications/data'
+import {
+  createApplicationsUseCases,
+  type ApplicationsUseCases,
+} from '../features/applications/domain'
 import { applicationsReducer } from '../features/applications/presentation/redux'
 import { interviewsReducer } from '../features/interviews/presentation/redux'
 
@@ -10,10 +15,40 @@ const rootReducer = combineReducers({
 
 export type RootState = ReturnType<typeof rootReducer>
 
-export function createAppStore(preloadedState?: Partial<RootState>) {
+export interface AppStoreDependencies {
+  applicationsUseCases: ApplicationsUseCases
+}
+
+export interface CreateAppStoreOptions {
+  preloadedState?: Partial<RootState>
+  dependencies?: Partial<AppStoreDependencies>
+}
+
+function createDefaultDependencies(): AppStoreDependencies {
+  return {
+    applicationsUseCases: createApplicationsUseCases(
+      createMockApplicationsRepository(),
+    ),
+  }
+}
+
+export function createAppStore(options: CreateAppStoreOptions = {}) {
+  const defaultDependencies = createDefaultDependencies()
+  const extraArgument: AppStoreDependencies = {
+    applicationsUseCases:
+      options.dependencies?.applicationsUseCases ??
+      defaultDependencies.applicationsUseCases,
+  }
+
   return configureStore({
     reducer: rootReducer,
-    ...(preloadedState !== undefined ? { preloadedState } : {}),
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware({
+        thunk: { extraArgument },
+      }),
+    ...(options.preloadedState !== undefined
+      ? { preloadedState: options.preloadedState }
+      : {}),
   })
 }
 
