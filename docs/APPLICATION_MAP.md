@@ -4,30 +4,34 @@
 
 The route tree and shared layout are implemented. Application screens are placeholders for the responsibilities below.
 
-| Path | Route component | Responsibility | Status |
-|---|---|---|---|
-| `/` | `DashboardPage` | Metrics, search, filters, and application list | Placeholder |
-| `/applications/new` | `NewApplicationPage` | Create an application | Placeholder |
-| `/applications/:applicationId` | `ApplicationDetailsPage` | Application details and interview timeline | Placeholder |
-| `/applications/:applicationId/edit` | `EditApplicationPage` | Edit an application | Placeholder |
-| `*` | `NotFoundPage` | Unknown route recovery | Implemented |
+| Path | Route component | Feature / location | Responsibility | Status |
+|---|---|---|---|---|
+| `/` | `DashboardPage` | `features/applications/presentation/pages` | Metrics, search, filters, and application list | Placeholder (Redux-connected) |
+| `/applications/new` | `NewApplicationPage` | `features/applications/presentation/pages` | Create an application | Placeholder |
+| `/applications/:applicationId` | `ApplicationDetailsPage` | `features/applications/presentation/pages` | Application details and links to edit/interviews | Placeholder (Redux-connected) |
+| `/applications/:applicationId/edit` | `EditApplicationPage` | `features/applications/presentation/pages` | Edit an application | Placeholder |
+| `/applications/:applicationId/interviews` | `InterviewsPage` | `features/interviews/presentation/pages` | Application interview timeline and round management | Placeholder (Redux-connected) |
+| `/applications/:applicationId/interviews/new` | `ScheduleInterviewPage` | `features/interviews/presentation/pages` | Schedule a new interview round | Placeholder |
+| `*` | `NotFoundPage` | `src/pages` | Unknown route recovery | Implemented |
 
 The frontend must not define `/api/*` routes. Those endpoints belong to the separate Node.js backend.
 
 ## 2. Target route tree
 
 ```text
-AppProviders
+AppProviders (Redux Provider + QueryClientProvider)
 └── BrowserRouter
     └── AppLayout
-        ├── /                                  DashboardPage
-        ├── /applications/new                 NewApplicationPage
-        ├── /applications/:applicationId      ApplicationDetailsPage
-        ├── /applications/:applicationId/edit EditApplicationPage
-        └── *                                  NotFoundPage
+        ├── /                                             DashboardPage (applications)
+        ├── /applications/new                             NewApplicationPage (applications)
+        ├── /applications/:applicationId                  ApplicationDetailsPage (applications)
+        ├── /applications/:applicationId/edit             EditApplicationPage (applications)
+        ├── /applications/:applicationId/interviews       InterviewsPage (interviews)
+        ├── /applications/:applicationId/interviews/new   ScheduleInterviewPage (interviews)
+        └── *                                             NotFoundPage (shared)
 ```
 
-Define the route configuration in `src/app/router.tsx`. `AppLayout` is an Atomic Design template that renders shared navigation, the main landmark, global feedback, and React Router's `Outlet`.
+Define the route configuration in `src/app/router.tsx`. Feature pages live under `src/features/<feature>/presentation/pages/`, while global fallback pages live in `src/pages/`. `AppLayout` is an Atomic Design template that renders shared navigation, the main landmark, global feedback, and React Router's `Outlet`.
 
 ## 3. Page responsibilities
 
@@ -56,6 +60,12 @@ Define the route configuration in `src/app/router.tsx`. `AppLayout` is an Atomic
 - Load existing values and reuse the application form organism.
 - Preserve unsaved input when a recoverable request fails.
 - Navigate back to details after a successful update.
+
+### Interviews and scheduling
+
+- Read `applicationId` from route params in `InterviewsPage` and `ScheduleInterviewPage`.
+- Display chronologically sorted interview rounds via the `interviews` presentation Redux selectors and `InterviewTimeline` component.
+- Provide navigation between the application details page, interview timeline, and interview scheduling form.
 
 ## 4. Navigation and URL conventions
 

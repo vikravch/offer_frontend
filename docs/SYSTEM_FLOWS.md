@@ -8,18 +8,22 @@ All flows are planned. The frontend and Node.js backend are separate application
 
 ```mermaid
 flowchart LR
-  U[User] --> R[React Router page]
-  R --> O[Atomic Design organisms]
-  R --> Q[Server-state query or mutation]
-  Q --> C[Typed frontend API client]
+  U[User] --> P[Feature presentation pages & components]
+  P --> R[Presentation Redux slice & selectors]
+  P --> D[Domain use cases & rules]
+  R --> D
+  D --> M[Model entities & DTO mappers]
+  M --> C[Typed frontend API client]
   C --> B[External Node.js API]
   B --> C
-  C --> Q
-  Q --> R
-  R --> U
+  C --> M
+  M --> D
+  D --> R
+  R --> P
+  P --> U
 ```
 
-The browser never imports backend modules. API DTOs cross the HTTP boundary, are normalized by the frontend, and then become view data.
+The browser never imports backend modules. API DTOs cross the HTTP boundary, are normalized into feature models in `model/`, processed through `domain/` rules and use cases, and surfaced to UI components through `presentation/` (including presentation-level Redux slices and selectors).
 
 ## 3. Dashboard flow
 

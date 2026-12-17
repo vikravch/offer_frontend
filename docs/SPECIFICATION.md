@@ -7,9 +7,11 @@ The React foundation is implemented. The remaining product features below descri
 | Area | Target | Status |
 |---|---|---|
 | Frontend foundation | React, TypeScript, and Vite | Implemented |
-| Routing | React Router | Shell and route placeholders implemented |
+| Architecture | Clean Architecture feature modules (`model`, `domain`, `presentation`) | Implemented |
+| Presentation state | Redux Toolkit (`presentation/redux` slices and selectors) | Implemented |
+| Routing | React Router | Shell and feature route placeholders implemented |
 | Styling | Tailwind CSS | Theme and shell styles implemented |
-| Component organization | Atomic Design | Foundation directories and shell components implemented |
+| Component organization | Atomic Design (shared UI) + feature presentation components | Foundation directories and shell components implemented |
 | Backend | Separate Node.js project | Out of scope for this repository |
 | Job application tracking | Dashboard and CRUD user interface | Planned |
 | Interview tracking | Multiple interviews per application | Planned |
@@ -45,12 +47,13 @@ The intended frontend stack is:
 - Vite for local development and production builds.
 - React Router for client-side routing and nested layouts.
 - Tailwind CSS for utility-first styling and design tokens.
+- Redux Toolkit and React Redux for presentation-level feature state, slices, and memoized selectors.
 - A server-state library such as TanStack Query for API caching and mutations.
 - React Hook Form and a schema validator such as Zod for forms and boundary validation.
 - Vitest and React Testing Library for automated tests.
 - Playwright for critical end-to-end journeys.
 
-TanStack Query, Vitest, React Testing Library, and Playwright are installed. Form and schema libraries remain recommendations for the feature work.
+Redux Toolkit, React Redux, TanStack Query, Vitest, React Testing Library, and Playwright are installed. Form and schema libraries remain recommendations for the feature work.
 
 ## 4. Target source structure
 
@@ -59,16 +62,30 @@ src/
 ├── app/
 │   ├── App.tsx
 │   ├── router.tsx
-│   └── providers.tsx
+│   ├── providers.tsx
+│   └── store.ts
 ├── components/
 │   ├── atoms/
 │   ├── molecules/
 │   ├── organisms/
 │   └── templates/
 ├── pages/
+│   └── NotFoundPage.tsx
 ├── features/
 │   ├── applications/
+│   │   ├── model/
+│   │   ├── domain/
+│   │   └── presentation/
+│   │       ├── pages/
+│   │       ├── components/
+│   │       └── redux/
 │   └── interviews/
+│       ├── model/
+│       ├── domain/
+│       └── presentation/
+│           ├── pages/
+│           ├── components/
+│           └── redux/
 ├── api/
 │   ├── client.ts
 │   └── types.ts
@@ -80,7 +97,16 @@ src/
 └── main.tsx
 ```
 
-Feature folders contain feature-specific API calls, hooks, schemas, and mapping logic. Reusable visual components belong in the Atomic Design hierarchy. Route components belong in `pages/`; they coordinate data and compose templates rather than implementing reusable controls.
+Each feature is organized by Clean Architecture layers:
+
+- `model/`: Pure domain entity types, value objects, input contracts, API DTOs, and DTO-to-model mappers. Has no dependencies on `domain/`, `presentation/`, React, or Redux.
+- `domain/`: Repository interfaces (ports), use cases, and pure business rules (such as filtering, metrics computation, and chronological sorting). Depends only on `model/`.
+- `presentation/`: Feature UI and presentation state:
+  - `pages/`: Route-level pages for the feature, composing templates, feature components, and presentation Redux state.
+  - `components/`: Feature-specific UI components.
+  - `redux/`: Feature Redux Toolkit slices, memoized selectors (calling domain rules where appropriate), and feature-scoped typed hooks.
+
+Reusable cross-feature visual components belong in the Atomic Design hierarchy under `src/components/`. App-level fallback routes such as `NotFoundPage` live in `src/pages/`. The root Redux store in `src/app/store.ts` combines feature reducers and is provided through `src/app/providers.tsx`.
 
 ## 5. Architecture rules
 
@@ -88,10 +114,11 @@ Feature folders contain feature-specific API calls, hooks, schemas, and mapping 
 2. All backend communication goes through the typed API client in `src/api/` and feature-level API modules.
 3. The backend base URL comes from `VITE_API_BASE_URL`; do not hard-code deployment URLs.
 4. Server DTOs are validated or mapped at the API boundary before use in the UI.
-5. Route components coordinate URL state and server state. They should not duplicate reusable presentation logic.
-6. Local component state is preferred for transient UI state. Do not introduce global state without a cross-cutting use case.
-7. Atomic dependencies point upward only: atoms may be used by molecules, molecules by organisms, organisms by templates, and templates by pages. Lower levels must not import higher levels.
-8. Tailwind classes are the default styling mechanism. Repeated semantic patterns should become components or theme tokens rather than copied class strings.
+5. Clean Architecture dependencies point strictly inward: `presentation` may depend on `domain` and `model`; `domain` may depend only on `model`; `model` has no dependencies on outer layers, React, or Redux.
+6. Redux belongs strictly at the presentation level (`features/<feature>/presentation/redux/` for slices, selectors, and hooks; `src/app/store.ts` for root store composition). Keep transient UI-only state local to components when it does not need to be shared.
+7. Feature route pages live in `features/<feature>/presentation/pages/` and coordinate URL state, presentation Redux state, and server state without duplicating reusable controls.
+8. Atomic dependencies point upward only: atoms may be used by molecules, molecules by organisms, organisms by templates, and templates by pages. Lower levels must not import higher levels.
+9. Tailwind classes are the default styling mechanism. Repeated semantic patterns should become components or theme tokens rather than copied class strings.
 
 ## 6. TypeScript policy
 

@@ -8,7 +8,9 @@ CareerCanvas is the browser frontend for a job application tracker. The first mi
 - Vite
 - React Router
 - Tailwind CSS
-- Atomic Design component organization
+- Clean Architecture feature modules (`model`, `domain`, `presentation`)
+- Redux Toolkit and React Redux at the presentation level
+- Atomic Design shared component organization
 - TanStack Query for server state
 - Vitest, React Testing Library, and Playwright
 

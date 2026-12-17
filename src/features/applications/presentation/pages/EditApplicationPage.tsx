@@ -1,4 +1,4 @@
-import { PageIntro } from '../components/templates/PageIntro'
+import { PageIntro } from '../../../../components/templates/PageIntro'
 
 export function EditApplicationPage() {
   return (

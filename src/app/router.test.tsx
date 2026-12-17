@@ -22,6 +22,8 @@ describe('application routes', () => {
     ['/applications/new', 'New application'],
     ['/applications/app_123', 'Application details'],
     ['/applications/app_123/edit', 'Edit application'],
+    ['/applications/app_123/interviews', 'Interviews'],
+    ['/applications/app_123/interviews/new', 'Schedule interview'],
     ['/unknown', 'Page not found'],
   ])('renders %s with the shared layout', (path, heading) => {
     renderRoute(path)
