@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type {
   ApplicationFilters,
-  ApplicationStatus,
+  ApplicationStatusFilter,
   JobApplication,
 } from '../../domain/model'
 import {
@@ -66,7 +66,7 @@ export const applicationsSlice = createSlice({
     setSearchQuery(state, action: PayloadAction<string>) {
       state.filters.query = action.payload
     },
-    setStatusFilter(state, action: PayloadAction<ApplicationStatus | 'all'>) {
+    setStatusFilter(state, action: PayloadAction<ApplicationStatusFilter>) {
       state.filters.status = action.payload
     },
     resetFilters(state) {

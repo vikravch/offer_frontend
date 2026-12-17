@@ -2,7 +2,7 @@
 
 ## 1. Status and intent
 
-Tailwind CSS provides the shell's utilities and theme tokens in `src/styles/index.css`. The components below guide future feature work. Atomic Design defines each level by its composition responsibility.
+Tailwind CSS provides the shell's utilities and theme tokens in `src/styles/index.css`. All visual and UI design decisions are governed by the design prototypes and visual direction in `docs/design_media/` (see `docs/SPECIFICATION.md` Section 3). The components below guide future feature work. Atomic Design defines each level by its composition responsibility.
 
 ## 2. Atomic hierarchy
 
@@ -34,7 +34,7 @@ Rules:
 
 ## 4. Initial visual direction
 
-The existing calm job-tracker direction remains the design target: light neutral surfaces, sage as the primary accent, restrained status colors, generous whitespace, and rounded but not excessively decorative controls.
+`docs/design_media/` is the main folder containing all design prototypes (`job_applications_dashboard/`, `add_new_job/`, `job_details_interviews/`) and the visual direction (`job_application_tracker/DESIGN.md`). All design decisions—surface hierarchy, spacing, typography, status treatments, and screen layouts—must align with the screens in `docs/design_media/`: light neutral surfaces, sage as the primary accent, restrained status colors, generous whitespace, and rounded but not excessively decorative controls.
 
 Suggested semantic tokens:
 

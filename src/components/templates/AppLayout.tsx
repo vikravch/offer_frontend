@@ -36,7 +36,7 @@ export function AppLayout() {
         ref={main}
         id="main-content"
         tabIndex={-1}
-        className="mx-auto max-w-7xl px-gutter py-8 focus-visible:-outline-offset-4 sm:px-gutter-wide sm:py-12"
+        className="mx-auto max-w-7xl px-gutter py-6 focus-visible:-outline-offset-4 sm:px-gutter-wide sm:py-8"
       >
         <Outlet />
       </main>

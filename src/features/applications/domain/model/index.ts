@@ -4,6 +4,7 @@ export {
   type ApplicationFilters,
   type ApplicationMetrics,
   type ApplicationStatus,
+  type ApplicationStatusFilter,
   type CreateApplicationInput,
   type JobApplication,
   type UpdateApplicationInput,

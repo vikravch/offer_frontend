@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { createAppStore } from '../../../../app/store'
+import { createMockApplicationsRepository } from '../../data'
 import {
   computeApplicationMetrics,
+  createApplicationsUseCases,
   filterApplications,
 } from '../../domain'
 import type { JobApplication } from '../../domain/model'
@@ -80,7 +82,11 @@ describe('applications redux and domain selectors', () => {
       active: 2,
       interviews: 1,
       offers: 1,
+      responseRate: 67,
     })
+
+    store.dispatch(setStatusFilter('active'))
+    expect(selectFilteredApplications(store.getState())).toHaveLength(2)
 
     store.dispatch(setStatusFilter('interview'))
     expect(selectFilteredApplications(store.getState())).toEqual(
@@ -96,7 +102,13 @@ describe('applications redux and domain selectors', () => {
   })
 
   it('loads and mutates applications through Redux thunks backed by the mock data layer', async () => {
-    const store = createAppStore()
+    const store = createAppStore({
+      dependencies: {
+        applicationsUseCases: createApplicationsUseCases(
+          createMockApplicationsRepository(),
+        ),
+      },
+    })
 
     await store.dispatch(fetchApplications(undefined))
     expect(selectAllApplications(store.getState())).toHaveLength(6)

@@ -1,6 +1,6 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import { useDispatch, useSelector } from 'react-redux'
-import { createMockApplicationsRepository } from '../features/applications/data'
+import { createHttpApplicationsRepository } from '../features/applications/data'
 import {
   createApplicationsUseCases,
   type ApplicationsUseCases,
@@ -27,7 +27,7 @@ export interface CreateAppStoreOptions {
 function createDefaultDependencies(): AppStoreDependencies {
   return {
     applicationsUseCases: createApplicationsUseCases(
-      createMockApplicationsRepository(),
+      createHttpApplicationsRepository(),
     ),
   }
 }
@@ -51,6 +51,8 @@ export function createAppStore(options: CreateAppStoreOptions = {}) {
       : {}),
   })
 }
+
+export const appStore = createAppStore()
 
 export type AppStore = ReturnType<typeof createAppStore>
 export type AppDispatch = AppStore['dispatch']

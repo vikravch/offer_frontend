@@ -10,6 +10,36 @@ const CLOSED_STATUSES: ReadonlySet<ApplicationStatus> = new Set([
   'withdrawn',
 ])
 
+const STATUS_PROGRESS: Record<ApplicationStatus, number> = {
+  saved: 0,
+  applied: 25,
+  interview: 75,
+  offer: 100,
+  rejected: 100,
+  withdrawn: 100,
+}
+
+const STATUS_NEXT_STEP_LABEL: Record<ApplicationStatus, string> = {
+  saved: '—',
+  applied: 'Pending',
+  interview: 'In progress',
+  offer: 'Completed',
+  rejected: 'Closed',
+  withdrawn: 'Closed',
+}
+
+export function isActiveApplicationStatus(status: ApplicationStatus): boolean {
+  return !CLOSED_STATUSES.has(status)
+}
+
+export function getApplicationProgress(status: ApplicationStatus): number {
+  return STATUS_PROGRESS[status]
+}
+
+export function getApplicationNextStepLabel(status: ApplicationStatus): string {
+  return STATUS_NEXT_STEP_LABEL[status]
+}
+
 export function filterApplications(
   applications: readonly JobApplication[],
   filters: ApplicationFilters,
@@ -18,7 +48,10 @@ export function filterApplications(
 
   return applications.filter((application) => {
     const matchesStatus =
-      filters.status === 'all' || application.status === filters.status
+      filters.status === 'all' ||
+      (filters.status === 'active'
+        ? isActiveApplicationStatus(application.status)
+        : application.status === filters.status)
 
     if (!matchesStatus) {
       return false
@@ -32,6 +65,7 @@ export function filterApplications(
       application.companyName,
       application.roleTitle,
       application.location ?? '',
+      application.workMode ?? '',
     ]
       .join(' ')
       .toLowerCase()
@@ -46,10 +80,14 @@ export function computeApplicationMetrics(
   let active = 0
   let interviews = 0
   let offers = 0
+  let submitted = 0
 
   for (const application of applications) {
-    if (!CLOSED_STATUSES.has(application.status)) {
+    if (isActiveApplicationStatus(application.status)) {
       active += 1
+    }
+    if (application.status !== 'saved') {
+      submitted += 1
     }
     if (application.status === 'interview') {
       interviews += 1
@@ -59,10 +97,14 @@ export function computeApplicationMetrics(
     }
   }
 
+  const responseRate =
+    submitted === 0 ? 0 : Math.round(((interviews + offers) / submitted) * 100)
+
   return {
     total: applications.length,
     active,
     interviews,
     offers,
+    responseRate,
   }
 }

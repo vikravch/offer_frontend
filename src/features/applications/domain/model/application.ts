@@ -29,8 +29,10 @@ export interface JobApplication {
   updatedAt: string
 }
 
+export type ApplicationStatusFilter = ApplicationStatus | 'all' | 'active'
+
 export interface ApplicationFilters {
-  status: ApplicationStatus | 'all'
+  status: ApplicationStatusFilter
   query: string
 }
 
@@ -39,6 +41,7 @@ export interface ApplicationMetrics {
   active: number
   interviews: number
   offers: number
+  responseRate: number
 }
 
 export interface CreateApplicationInput {

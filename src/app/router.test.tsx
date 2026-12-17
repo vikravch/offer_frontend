@@ -1,12 +1,23 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createMockApplicationsRepository } from '../features/applications/data'
+import { createApplicationsUseCases } from '../features/applications/domain'
 import { AppProviders } from './providers'
 import { AppRoutes } from './router'
+import { createAppStore } from './store'
 
 function renderRoute(path: string) {
+  const store = createAppStore({
+    dependencies: {
+      applicationsUseCases: createApplicationsUseCases(
+        createMockApplicationsRepository(),
+      ),
+    },
+  })
+
   return render(
-    <AppProviders>
+    <AppProviders store={store}>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
       </MemoryRouter>
@@ -18,7 +29,7 @@ afterEach(() => vi.restoreAllMocks())
 
 describe('application routes', () => {
   it.each([
-    ['/', 'Job applications'],
+    ['/', 'Application Overview'],
     ['/applications/new', 'New application'],
     ['/applications/app_123', 'Application details'],
     ['/applications/app_123/edit', 'Edit application'],
@@ -37,7 +48,7 @@ describe('application routes', () => {
     renderRoute('/unknown')
     fireEvent.click(screen.getByRole('link', { name: 'Back to applications' }))
 
-    expect(screen.getByRole('heading', { name: 'Job applications' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Application Overview' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Applications', current: 'page' })).toBeInTheDocument()
     expect(screen.getByRole('main')).toHaveFocus()
   })

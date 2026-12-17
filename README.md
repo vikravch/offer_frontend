@@ -47,6 +47,7 @@ Playwright builds and serves the production assets, then checks the shell at des
 - [User and data flows](docs/SYSTEM_FLOWS.md)
 - [Testing strategy](docs/TESTING_STRATEGY.md)
 - [Git and release workflow](docs/GIT_WORKFLOW.md)
+- [Design prototypes (visual source of truth)](docs/design_media/)
 - [Visual direction](docs/design_media/job_application_tracker/DESIGN.md)
 
 ## Backend configuration

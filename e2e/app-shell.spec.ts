@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test'
 
 test('opens the new application route from the dashboard', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Job applications' })).toBeVisible()
-  await expect(page).toHaveTitle('Job applications | CareerCanvas')
+  await expect(page.getByRole('heading', { name: 'Application Overview' })).toBeVisible()
+  await expect(page).toHaveTitle('Application Overview | CareerCanvas')
 
-  await page.getByRole('link', { name: 'New application' }).click()
+  await page.getByRole('link', { name: 'Add Job' }).click()
   await expect(page).toHaveURL(/\/applications\/new$/)
   await expect(page.getByRole('heading', { name: 'New application' })).toBeVisible()
   await expect(page.getByRole('main')).toBeFocused()

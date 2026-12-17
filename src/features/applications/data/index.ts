@@ -1,4 +1,9 @@
 export {
+  DEFAULT_APPLICATIONS_ENDPOINT_PATH,
+  createHttpApplicationsRepository,
+  type HttpApplicationsRepositoryOptions,
+} from './httpApplicationsRepository'
+export {
   ApplicationNotFoundError,
   createMockApplicationsDataSource,
   parseApplicationDto,
